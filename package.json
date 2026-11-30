@@ -1,5 +1,5 @@
 {
-  "name": "periodic-table-ts",
+  "name": "@mikyviz/periodic-table",
   "version": "0.1.0",
   "description": "A modern, strictly-typed, zero-dependency periodic table library with rich sourced data, formula parsing, isotopes, and i18n.",
   "type": "module",

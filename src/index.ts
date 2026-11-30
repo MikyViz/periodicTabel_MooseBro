@@ -3,7 +3,7 @@
  *
  * Phase 3 adds the formula parser (`parseFormula`, `molarMass`,
  * `composition`). Isotope data is intentionally excluded from this entry
- * point — see `periodic-table-ts/isotopes` — to keep the core bundle small.
+ * point — see `@mikyviz/periodic-table/isotopes` — to keep the core bundle small.
  */
 
 export type {

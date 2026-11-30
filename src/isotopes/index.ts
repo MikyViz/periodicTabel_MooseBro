@@ -1,5 +1,5 @@
 /**
- * Isotope subpath entry point (`periodic-table-ts/isotopes`).
+ * Isotope subpath entry point (`@mikyviz/periodic-table/isotopes`).
  *
  * Kept as a separate build entry so the isotope dataset — the heaviest part
  * of this library — is never pulled into consumers that only need

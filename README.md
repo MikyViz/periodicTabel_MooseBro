@@ -1,4 +1,4 @@
-# periodic-table-ts
+# @mikyviz/periodic-table
 
 > A modern, strictly-typed, zero-dependency periodic table library for Node and
 > browsers — rich, sourced data; ergonomic lookup, filtering, formula parsing,
@@ -14,8 +14,8 @@ breakdown.
 ## Quick start
 
 ```ts
-import { getElement, findElements, parseFormula, molarMass, composition } from 'periodic-table-ts';
-import { getIsotopes, getIsotope, getLongestLivedIsotope } from 'periodic-table-ts/isotopes';
+import { getElement, findElements, parseFormula, molarMass, composition } from '@mikyviz/periodic-table';
+import { getIsotopes, getIsotope, getLongestLivedIsotope } from '@mikyviz/periodic-table/isotopes';
 
 getElement(26); // Fe, by atomic number
 getElement('Fe'); // by symbol
@@ -99,10 +99,10 @@ recursive-descent parser (no regex-only parsing), supporting:
   and every `composition` entry's `massPercent` are full, unrounded
   floating-point numbers; round for display at the call site.
 
-### Isotopes (`periodic-table-ts/isotopes`)
+### Isotopes (`@mikyviz/periodic-table/isotopes`)
 
 Isotope data is bundled as a **separate subpath export**, not part of the
-core `periodic-table-ts` entry point — the core bundle never imports it, so
+core `@mikyviz/periodic-table` entry point — the core bundle never imports it, so
 consumers who only need element/formula features pay no bundle-size cost
 for isotope data (see the bundle sizes below).
 
@@ -119,7 +119,7 @@ import {
   getIsotope,
   getLongestLivedIsotope,
   UnknownIsotopeError,
-} from 'periodic-table-ts/isotopes';
+} from '@mikyviz/periodic-table/isotopes';
 
 getIsotopes('Sn'); // 10 stable isotopes
 getIsotope('U-238'); // also accepts '238U' or { z: 92, a: 238 }

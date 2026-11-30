@@ -1,5 +1,5 @@
 /**
- * Core data model for `periodic-table-ts`.
+ * Core data model for `@mikyviz/periodic-table`.
  *
  * Unit conventions (documented once here; individual fields reference this
  * section rather than repeating it):
