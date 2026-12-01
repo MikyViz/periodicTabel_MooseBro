@@ -32,10 +32,10 @@ export const ATOMIC_MASS_SOURCE: DataSource = {
     "(see each element's `atomicMass.interval`); 'longest-lived-isotope' applies to elements " +
     'with no IUPAC standard atomic weight at all, where the mass number of the longest-lived ' +
     'known isotope is used by convention. All values fetched directly from the live CIAAW ' +
-    'table on 2026-11-17, not from memory. IMPORTANT: Gd (157.249(2)), Lu (174.966 69(5)), ' +
-    'and Zr (91.222(3)) reflect the 2024 CIAAW revision and differ from older (pre-2024) ' +
-    'reference tables you may be used to — please independently verify these three against ' +
-    'the live CIAAW page before relying on them.',
+    'table on 2026-11-17, not from memory. Gd (157.249(2)), Lu (174.966 69(5)), and Zr ' +
+    '(91.222(3)) reflect the 2024 CIAAW revision and differ from older (pre-2024) reference ' +
+    'tables — re-verified directly against the live CIAAW table on 2026-11-30; no change was ' +
+    'needed.',
 };
 
 /**

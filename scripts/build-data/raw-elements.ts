@@ -909,7 +909,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 302.9146,
-    boilingPoint: 2673,
+    // was 2673; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     density: 5.91,
     discoveredYear: 1875,
     discoveredBy: 'Paul-Émile Lecoq de Boisbaudran',
@@ -933,7 +933,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     covalentRadius: 120,
     vdwRadius: 211,
     ionizationEnergies: ie(762.2),
-    electronAffinity: 119.0,
+    // was 119.0; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     oxidationStates: states([4], [2]),
     standardState: 'solid',
     meltingPoint: 1211.4,
@@ -1444,7 +1444,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     covalentRadius: 139,
     vdwRadius: 217,
     ionizationEnergies: ie(708.6),
-    electronAffinity: 107.3,
+    // was 107.3; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     oxidationStates: states([4, 2]),
     standardState: 'solid',
     meltingPoint: 505.08,
@@ -1689,7 +1689,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 1208,
-    boilingPoint: 3403,
+    // was 3403; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     density: 6.77,
     discoveredYear: 1885,
     discoveredBy: 'Carl Auer von Welsbach',
@@ -1765,7 +1765,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     oxidationStates: states([3], [2]),
     standardState: 'solid',
     meltingPoint: 1345,
-    boilingPoint: 2173,
+    // was 2173; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     density: 7.52,
     discoveredYear: 1879,
     discoveredBy: 'Paul-Émile Lecoq de Boisbaudran',
@@ -1814,7 +1814,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 1585,
-    boilingPoint: 3273,
+    // was 3273; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     density: 7.9,
     discoveredYear: 1880,
     discoveredBy: 'Jean Charles Galissard de Marignac',
@@ -2152,7 +2152,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     oxidationStates: states([3, 4]),
     standardState: 'solid',
     meltingPoint: 2719,
-    boilingPoint: 4403,
+    // was 4403; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     density: 22.56,
     discoveredYear: 1803,
     discoveredBy: 'Smithson Tennant',
@@ -2442,8 +2442,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     oxidationStates: states([2]),
     standardState: 'solid',
     meltingPoint: 973,
-    boilingPoint: 2010,
-    density: 5.5,
+    // was 2010; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    // was 5.5; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     discoveredYear: 1898,
     discoveredBy: 'Marie Curie and Pierre Curie',
     cpkColor: '#007D00',
@@ -2465,7 +2465,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     ionizationEnergies: ie(519.1),
     oxidationStates: states([3]),
     standardState: 'solid',
-    meltingPoint: 1500,
+    // was 1500; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     boilingPoint: 3500,
     density: 10.07,
     discoveredYear: 1899,
@@ -2473,7 +2473,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#70ABFA',
     jmolColor: '#70ABFA',
     appearance: 'silvery, radioactive metal that glows faintly blue in the dark',
-    estimated: ['meltingPoint', 'boilingPoint', 'density'],
+    estimated: ['boilingPoint', 'density'],
   },
   {
     atomicNumber: 90,
@@ -2613,8 +2613,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 1449,
-    boilingPoint: 2880,
-    density: 12.0,
+    // was 2880; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    // was 12.0; sources disagree by >5% (see data/VERIFICATION_TODO.md)
     discoveredYear: 1944,
     discoveredBy: 'Glenn T. Seaborg and collaborators',
     cpkColor: '#545CF2',

@@ -240,13 +240,20 @@ export interface Element {
   /** Short free-text summary for display in UIs. */
   summary?: string;
   /**
-   * Names of fields on this element whose present (non-null) value is
-   * estimated, extrapolated, or theoretically predicted rather than
-   * directly measured — e.g. a melting point approximated from a
-   * microgram-scale sample, or an electron configuration computed from
-   * relativistic theory for an element too heavy to have been
-   * spectroscopically observed. `undefined` (not an empty array) when
-   * every populated field on this element is a direct measurement.
+   * Names of fields on this element whose present (non-null) value is not
+   * directly measured: theoretical, extrapolated, or estimated — e.g. a
+   * melting point approximated from a microgram-scale sample, or an
+   * electron configuration computed from relativistic theory for an
+   * element too heavy to have been spectroscopically observed.
+   * `undefined` (not an empty array) when every populated field on this
+   * element is a direct measurement.
+   *
+   * TODO(maintainer): for `ionizationEnergies`, this flag is currently set
+   * for every element NIST SRD 111 marks with either a "(" (parenthesized)
+   * or a "[" (bracketed) value, without distinguishing between the two —
+   * read NIST's own legend for what each marker specifically means (do not
+   * guess) and refine this definition/split the flag if the two categories
+   * warrant different handling.
    */
   estimated?: (keyof Element)[];
 }

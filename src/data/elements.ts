@@ -5,7 +5,7 @@
  * scripts/build-data/raw-elements.ts. Edit the raw data and regenerate
  * instead of editing this file directly.
  *
- * Generated at: 2026-12-01T12:35:29.063Z
+ * Generated at: 2026-12-01T15:11:18.218Z
  */
 import type { DataSource, Element } from '../types.js';
 
@@ -14,7 +14,7 @@ export const ATOMIC_MASS_SOURCE: DataSource = {
   "url": "https://ciaaw.org/atomic-weights.htm",
   "license": "Public domain / IUPAC factual data",
   "retrievedAt": "2026-11-17",
-  "notes": "See `AtomicMassKind` in src/types.ts for the 'standard' / 'conventional' / 'longest-lived-isotope' distinction. 'conventional' applies to exactly 14 elements (H, Li, B, C, N, O, Mg, Si, S, Cl, Ar, Br, Tl, Pb) with IUPAC interval atomic weights (see each element's `atomicMass.interval`); 'longest-lived-isotope' applies to elements with no IUPAC standard atomic weight at all, where the mass number of the longest-lived known isotope is used by convention. All values fetched directly from the live CIAAW table on 2026-11-17, not from memory. IMPORTANT: Gd (157.249(2)), Lu (174.966 69(5)), and Zr (91.222(3)) reflect the 2024 CIAAW revision and differ from older (pre-2024) reference tables you may be used to — please independently verify these three against the live CIAAW page before relying on them."
+  "notes": "See `AtomicMassKind` in src/types.ts for the 'standard' / 'conventional' / 'longest-lived-isotope' distinction. 'conventional' applies to exactly 14 elements (H, Li, B, C, N, O, Mg, Si, S, Cl, Ar, Br, Tl, Pb) with IUPAC interval atomic weights (see each element's `atomicMass.interval`); 'longest-lived-isotope' applies to elements with no IUPAC standard atomic weight at all, where the mass number of the longest-lived known isotope is used by convention. All values fetched directly from the live CIAAW table on 2026-11-17, not from memory. Gd (157.249(2)), Lu (174.966 69(5)), and Zr (91.222(3)) reflect the 2024 CIAAW revision and differ from older (pre-2024) reference tables — re-verified directly against the live CIAAW table on 2026-11-30; no change was needed."
 };
 
 export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = {
@@ -1746,7 +1746,7 @@ export const ELEMENTS: readonly Element[] = [
     ],
     "standardState": "solid",
     "meltingPoint": 302.9146,
-    "boilingPoint": 2673,
+    "boilingPoint": null,
     "density": 5.91,
     "discoveredYear": 1875,
     "discoveredBy": "Paul-Émile Lecoq de Boisbaudran",
@@ -1788,7 +1788,7 @@ export const ELEMENTS: readonly Element[] = [
         "value": 762.2
       }
     ],
-    "electronAffinity": 119,
+    "electronAffinity": null,
     "oxidationStates": [
       {
         "value": 4,
@@ -2769,7 +2769,7 @@ export const ELEMENTS: readonly Element[] = [
         "value": 708.6
       }
     ],
-    "electronAffinity": 107.3,
+    "electronAffinity": null,
     "oxidationStates": [
       {
         "value": 4,
@@ -3289,7 +3289,7 @@ export const ELEMENTS: readonly Element[] = [
     ],
     "standardState": "solid",
     "meltingPoint": 1208,
-    "boilingPoint": 3403,
+    "boilingPoint": null,
     "density": 6.77,
     "discoveredYear": 1885,
     "discoveredBy": "Carl Auer von Welsbach",
@@ -3451,7 +3451,7 @@ export const ELEMENTS: readonly Element[] = [
     ],
     "standardState": "solid",
     "meltingPoint": 1345,
-    "boilingPoint": 2173,
+    "boilingPoint": null,
     "density": 7.52,
     "discoveredYear": 1879,
     "discoveredBy": "Paul-Émile Lecoq de Boisbaudran",
@@ -3559,7 +3559,7 @@ export const ELEMENTS: readonly Element[] = [
     ],
     "standardState": "solid",
     "meltingPoint": 1585,
-    "boilingPoint": 3273,
+    "boilingPoint": null,
     "density": 7.9,
     "discoveredYear": 1880,
     "discoveredBy": "Jean Charles Galissard de Marignac",
@@ -4261,7 +4261,7 @@ export const ELEMENTS: readonly Element[] = [
     ],
     "standardState": "solid",
     "meltingPoint": 2719,
-    "boilingPoint": 4403,
+    "boilingPoint": null,
     "density": 22.56,
     "discoveredYear": 1803,
     "discoveredBy": "Smithson Tennant",
@@ -4878,8 +4878,8 @@ export const ELEMENTS: readonly Element[] = [
     ],
     "standardState": "solid",
     "meltingPoint": 973,
-    "boilingPoint": 2010,
-    "density": 5.5,
+    "boilingPoint": null,
+    "density": null,
     "discoveredYear": 1898,
     "discoveredBy": "Marie Curie and Pierre Curie",
     "cpkColor": "#007D00",
@@ -4929,7 +4929,7 @@ export const ELEMENTS: readonly Element[] = [
       }
     ],
     "standardState": "solid",
-    "meltingPoint": 1500,
+    "meltingPoint": null,
     "boilingPoint": 3500,
     "density": 10.07,
     "discoveredYear": 1899,
@@ -4938,7 +4938,6 @@ export const ELEMENTS: readonly Element[] = [
     "jmolColor": "#70ABFA",
     "appearance": "silvery, radioactive metal that glows faintly blue in the dark",
     "estimated": [
-      "meltingPoint",
       "boilingPoint",
       "density"
     ]
@@ -5278,8 +5277,8 @@ export const ELEMENTS: readonly Element[] = [
     ],
     "standardState": "solid",
     "meltingPoint": 1449,
-    "boilingPoint": 2880,
-    "density": 12,
+    "boilingPoint": null,
+    "density": null,
     "discoveredYear": 1944,
     "discoveredBy": "Glenn T. Seaborg and collaborators",
     "cpkColor": "#545CF2",
