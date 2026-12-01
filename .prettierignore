@@ -7,3 +7,4 @@ data/raw
 CHANGELOG.md
 pnpm-lock.yaml
 yarn.lock
+data/raw/

@@ -5,7 +5,7 @@
  * scripts/build-data/raw-elements.ts. Edit the raw data and regenerate
  * instead of editing this file directly.
  *
- * Generated at: 2026-11-17T20:32:43.939Z
+ * Generated at: 2026-12-01T11:04:11.179Z
  */
 import type { DataSource, Element } from '../types.js';
 
@@ -1829,7 +1829,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 947
+        "value": 944.5
       }
     ],
     "electronAffinity": 78.2,
@@ -3369,7 +3369,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 540
+        "value": 538.6
       }
     ],
     "electronAffinity": null,
@@ -4799,7 +4799,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 380
+        "value": 393
       }
     ],
     "electronAffinity": null,
