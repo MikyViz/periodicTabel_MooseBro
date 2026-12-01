@@ -25,7 +25,7 @@ describe('hand-verified reference values', () => {
   });
 
   for (const { symbol, field, value, tolerance } of checks) {
-    it(`${symbol} ${field} ≈ ${value}`, () => {
+    it(`${symbol} ${field} ≈ ${String(value)}`, () => {
       const el = getElement(symbol);
       expect(el, `unknown element ${symbol}`).toBeDefined();
       const actual = pick(el, field);

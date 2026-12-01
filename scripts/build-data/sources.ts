@@ -57,7 +57,7 @@ export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = {
     'Values converted from eV to kJ/mol using 1 eV = 96.48533212 kJ/mol. NIST flags some ' +
     'values as interpolated/estimated ("(...)") or theoretical ("[...]"); for those elements ' +
     "(Z=1, 59, 91, 100, 101, 104-108: H, Pr, Pa, Fm, Md, Rf, Db, Sg, Bh, Hs) 'ionizationEnergies' " +
-    'is listed in that element\'s `estimated` array. Covers Z=1-108 only; NIST SRD 111 does not ' +
+    "is listed in that element's `estimated` array. Covers Z=1-108 only; NIST SRD 111 does not " +
     'publish values beyond Z=108.',
 };
 

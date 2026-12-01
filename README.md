@@ -13,7 +13,13 @@ later phases.
 ## Quick start
 
 ```ts
-import { getElement, findElements, parseFormula, molarMass, composition } from '@mikyviz/periodic-table';
+import {
+  getElement,
+  findElements,
+  parseFormula,
+  molarMass,
+  composition,
+} from '@mikyviz/periodic-table';
 import { getIsotopes, getIsotope, getLongestLivedIsotope } from '@mikyviz/periodic-table/isotopes';
 
 getElement(26); // Fe, by atomic number
@@ -169,4 +175,3 @@ MIT — see [LICENSE](./LICENSE).
 
 <!-- TODO(maintainer): confirm `repository.url` in package.json is the final
 public repository location before publishing to npm. -->
-

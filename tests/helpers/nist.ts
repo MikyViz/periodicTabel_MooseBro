@@ -9,14 +9,23 @@ export interface NistRow {
 }
 
 const strip = (s: string): string =>
-  s.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  s
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 export function parseNist(path = 'data/raw/nist_ionization_energies.html'): NistRow[] {
   const rows: NistRow[] = [];
   for (const tr of readFileSync(path, 'utf8').split('</tr>')) {
     const cells = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1] ?? '');
     const [zCell, nameCell, configCell, , ieCell] = cells;
-    if (zCell === undefined || nameCell === undefined || configCell === undefined || ieCell === undefined) {
+    if (
+      zCell === undefined ||
+      nameCell === undefined ||
+      configCell === undefined ||
+      ieCell === undefined
+    ) {
       continue;
     }
 
@@ -27,7 +36,10 @@ export function parseNist(path = 'data/raw/nist_ionization_energies.html'): Nist
 
     // 3<i>d</i><sup>10</sup>4<i>s</i>  ->  " 3d10 4s1"
     const config = configCell
-      .replace(/(\d+)<i>([spdf])<\/i>(?:<sup>(\d+)<\/sup>)?/g, (_m: string, n: string, l: string, c?: string) => ` ${n}${l}${c ?? '1'}`)
+      .replace(
+        /(\d+)<i>([spdf])<\/i>(?:<sup>(\d+)<\/sup>)?/g,
+        (_m: string, n: string, l: string, c?: string) => ` ${n}${l}${c ?? '1'}`,
+      )
       .replace(/<[^>]*>|&nbsp;/g, '')
       .replace(/\s+/g, ' ')
       .trim();

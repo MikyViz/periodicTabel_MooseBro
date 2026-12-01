@@ -22,6 +22,7 @@ describe('ground-state configuration vs NIST SRD 111', () => {
   it.each(rows)('Z=$z $name', ({ z, config }) => {
     const ours = getElement(z)?.electronConfiguration;
     expect(ours).toBeDefined();
-    expect(canon(ours as string)).toEqual(canon(config));
+    if (ours === undefined) return; // unreachable: toBeDefined() above already throws
+    expect(canon(ours)).toEqual(canon(config));
   });
 });

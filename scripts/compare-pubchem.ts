@@ -125,11 +125,13 @@ const rows: Row[] = [];
 for (const e of getElements()) {
   const cells = byZ.get(e.atomicNumber);
   if (!cells) {
-    console.warn(`No PubChem row for Z=${e.atomicNumber}`);
+    console.warn(`No PubChem row for Z=${String(e.atomicNumber)}`);
     continue;
   }
   if (cells[IDX.symbol] !== e.symbol) {
-    console.warn(`Symbol mismatch at Z=${e.atomicNumber}: ours ${e.symbol}, PubChem ${cells[IDX.symbol]}`);
+    console.warn(
+      `Symbol mismatch at Z=${String(e.atomicNumber)}: ours ${e.symbol}, PubChem ${cells[IDX.symbol] ?? '(missing)'}`,
+    );
   }
   for (const r of RULES) {
     const ours = r.ours(e);
@@ -139,7 +141,15 @@ for (const e of getElements()) {
     if (ours === null) status = 'ours-missing';
     else if (theirs === null) status = 'theirs-missing';
     else status = Math.abs(ours - theirs) > r.tol(theirs) ? 'DIFF' : 'ok';
-    rows.push({ z: e.atomicNumber, symbol: e.symbol, field: r.field, unit: r.unit, ours, theirs, status });
+    rows.push({
+      z: e.atomicNumber,
+      symbol: e.symbol,
+      field: r.field,
+      unit: r.unit,
+      ours,
+      theirs,
+      status,
+    });
   }
 }
 
@@ -158,7 +168,7 @@ if (only.size > 0) {
     const mine = rows.filter((x) => x.field === rule.field);
     const count = (s: Status): number => mine.filter((x) => x.status === s).length;
     console.log(
-      `${rule.field.padEnd(26)} DIFF=${count('DIFF')}  ours-missing=${count('ours-missing')}  pubchem-missing=${count('theirs-missing')}  ok=${count('ok')}`,
+      `${rule.field.padEnd(26)} DIFF=${String(count('DIFF'))}  ours-missing=${String(count('ours-missing'))}  pubchem-missing=${String(count('theirs-missing'))}  ok=${String(count('ok'))}`,
     );
   }
 }
