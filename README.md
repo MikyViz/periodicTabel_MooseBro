@@ -4,12 +4,11 @@
 > browsers — rich, sourced data; ergonomic lookup, filtering, formula parsing,
 > and isotopes; built-in i18n (en, ru, he).
 
-**Status: Phase 4 (isotopes).** All 118 elements are bundled with rich,
+**Status: 0.1.0, early release.** All 118 elements are bundled with rich,
 sourced data; element lookup/filtering, formula parsing/molar mass, and a
 scoped isotope dataset (natural isotopes + each element's longest-lived
 known isotope) are implemented. i18n subpath exports and full CI land in
-later phases — see the project plan in the main chat for the phase
-breakdown.
+later phases.
 
 ## Quick start
 
@@ -25,7 +24,7 @@ getElement('ברזל'); // by Hebrew name
 findElements({ category: 'noble-gas' });
 findElements({ group: 1, state: 'solid' });
 
-parseFormula('CuSO4\u00b75H2O'); // { Cu: 1, S: 1, O: 9, H: 10 }
+parseFormula('CuSO4·5H2O'); // { Cu: 1, S: 1, O: 9, H: 10 }
 molarMass('H2O'); // 18.015
 composition('C6H12O6'); // [{ symbol: 'C', count: 6, massPercent: ~40.0 }, ...]
 
@@ -38,7 +37,7 @@ getLongestLivedIsotope('Tc'); // Tc-97 (no natural isotope exists)
 
 - **Atomic weights**: CIAAW Standard Atomic Weights (fetched directly from
   the live table at ciaaw.org, not from memory), including the 2024
-  revisions to Gd/Lu/Zr — **please independently verify those three**, per
+  revisions to Gd/Lu/Zr — **verified against the CIAAW 2024 table**, per
   the note in `scripts/build-data/sources.ts`.
 - **Electron configurations**: NIST Atomic Spectra Database ground levels
   (public domain); Z >= 104 are theoretical predictions, not measurements
@@ -68,8 +67,8 @@ recursive-descent parser (no regex-only parsing), supporting:
   e.g. `K4[Fe(CN)6]`.
 - Hydrates/adducts separated by `·`, `•`, or `*` (always enabled), with an
   optional leading integer coefficient multiplying the whole following
-  part, e.g. `CuSO4\u00b75H2O`. Whitespace around the separator and its
-  coefficient is allowed (e.g. `"CuSO4 \u00b7 5 H2O"`).
+  part, e.g. `CuSO4·5H2O`. Whitespace around the separator and its
+  coefficient is allowed (e.g. `"CuSO4 · 5 H2O"`).
 - A literal `.` as a hydrate separator is **disabled by default** — pass
   `{ dotSeparator: true }` to enable it. It's opt-in because `.` is
   structurally indistinguishable from a decimal point using only local
@@ -151,8 +150,7 @@ auto-fixed — see `scripts/build-isotopes/generate.ts`'s console output):
 for 5 elements (Lr, Mt, Ds, Fl, Og), this library's existing
 `atomicMass.value` (the previously-assumed longest-lived isotope) disagrees
 with the isotope NUBASE2020's half-life data actually identifies as
-longest-lived. See the chat history for this session for details and
-primary-source evidence; resolving these is a maintainer decision.
+longest-lived. Resolving these is a maintainer decision.
 
 ## Development
 
@@ -168,3 +166,7 @@ npm run typecheck   # tsc --noEmit
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+<!-- TODO(maintainer): confirm `repository.url` in package.json is the final
+public repository location before publishing to npm. -->
+

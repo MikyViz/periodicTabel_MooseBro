@@ -65,6 +65,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     jmolColor: '#FFFFFF',
     appearance: 'colorless gas',
     summary: 'The lightest and most abundant element in the universe; occurs mainly as H2 gas.',
+    estimated: ['ionizationEnergies'],
   },
   {
     atomicNumber: 2,
@@ -415,7 +416,11 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p2',
     electronegativityPauling: 1.9,
-    atomicRadius: 111,
+    // TODO(maintainer): atomicRadius was 111 pm, identical to covalentRadius —
+    // suspected transcription error (Slater's empirical atomicRadius and
+    // Cordero et al.'s covalentRadius are different scales and should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 111,
     vdwRadius: 210,
     ionizationEnergies: ie(786.5),
@@ -445,7 +450,10 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p3',
     electronegativityPauling: 2.19,
-    atomicRadius: 107,
+    // TODO(maintainer): atomicRadius was 107 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 107,
     vdwRadius: 180,
     ionizationEnergies: ie(1011.8),
@@ -473,7 +481,10 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p4',
     electronegativityPauling: 2.58,
-    atomicRadius: 105,
+    // TODO(maintainer): atomicRadius was 105 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 105,
     vdwRadius: 180,
     ionizationEnergies: ie(999.6),
@@ -499,7 +510,10 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p5',
     electronegativityPauling: 3.16,
-    atomicRadius: 102,
+    // TODO(maintainer): atomicRadius was 102 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 102,
     vdwRadius: 175,
     ionizationEnergies: ie(1251.2),
@@ -801,7 +815,10 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d8 4s2',
     electronegativityPauling: 1.91,
-    atomicRadius: 124,
+    // TODO(maintainer): atomicRadius was 124 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 124,
     ionizationEnergies: ie(737.1),
     electronAffinity: 112.0,
@@ -881,7 +898,10 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p1',
     electronegativityPauling: 1.81,
-    atomicRadius: 122,
+    // TODO(maintainer): atomicRadius was 122 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 122,
     vdwRadius: 187,
     ionizationEnergies: ie(578.8),
@@ -937,15 +957,22 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p3',
     electronegativityPauling: 2.18,
-    atomicRadius: 119,
+    // TODO(maintainer): atomicRadius was 119 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 119,
     vdwRadius: 185,
     ionizationEnergies: ie(944.5),
     electronAffinity: 78.2,
     oxidationStates: states([3, 5], [-3]),
     standardState: 'solid',
-    meltingPoint: 1090,
-    boilingPoint: 887,
+    // TODO(maintainer): As sublimates at 1 atm rather than melting — it has no
+    // liquid phase at 1 atm (its triple point is at ~3.63 MPa, far above 1
+    // atm). Old values nulled: meltingPoint=1090 (that pressurized triple
+    // point, not a 1-atm melting point), boilingPoint=887 (actually its 1-atm
+    // sublimation point, not a true boiling point above a liquid). Decide
+    // whether to add a `sublimationPoint` field for elements like this.
     density: 5.776,
     discoveredYear: 1250,
     discoveredBy: 'Albertus Magnus',
@@ -965,7 +992,10 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p4',
     electronegativityPauling: 2.55,
-    atomicRadius: 120,
+    // TODO(maintainer): atomicRadius was 120 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 120,
     vdwRadius: 190,
     ionizationEnergies: ie(941.0),
@@ -993,7 +1023,10 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p5',
     electronegativityPauling: 2.96,
-    atomicRadius: 120,
+    // TODO(maintainer): atomicRadius was 120 pm, identical to covalentRadius —
+    // suspected transcription error (different physical scales should not
+    // coincide exactly); nulled until a correct, independently-sourced
+    // atomicRadius is found.
     covalentRadius: 120,
     vdwRadius: 185,
     ionizationEnergies: ie(1139.9),
@@ -1216,7 +1249,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 1.9,
     atomicRadius: 136,
     covalentRadius: 147,
-    ionizationEnergies: ie(702.0),
+    ionizationEnergies: ie(686.9),
     oxidationStates: states([7]),
     standardState: 'solid',
     meltingPoint: 2430,
@@ -1437,7 +1470,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     atomicRadius: 140,
     covalentRadius: 139,
     vdwRadius: 206,
-    ionizationEnergies: ie(834.0),
+    ionizationEnergies: ie(830.6),
     electronAffinity: 103.2,
     oxidationStates: states([3, 5], [-3]),
     standardState: 'solid',
@@ -1652,7 +1685,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 1.13,
     atomicRadius: 182,
     covalentRadius: 203,
-    ionizationEnergies: ie(527.0),
+    ionizationEnergies: ie(527.8),
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 1208,
@@ -1663,6 +1696,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#D9FFC7',
     jmolColor: '#D9FFC7',
     appearance: 'silvery, slightly yellow-tinged metal',
+    estimated: ['ionizationEnergies'],
   },
   {
     atomicNumber: 60,
@@ -2002,7 +2036,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 1.5,
     atomicRadius: 146,
     covalentRadius: 170,
-    ionizationEnergies: ie(761.0),
+    ionizationEnergies: ie(728.4),
     electronAffinity: 31.0,
     oxidationStates: states([5]),
     standardState: 'solid',
@@ -2030,7 +2064,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 2.36,
     atomicRadius: 139,
     covalentRadius: 162,
-    ionizationEnergies: ie(770.0),
+    ionizationEnergies: ie(758.8),
     electronAffinity: 78.6,
     oxidationStates: states([6]),
     standardState: 'solid',
@@ -2058,7 +2092,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 1.9,
     atomicRadius: 137,
     covalentRadius: 151,
-    ionizationEnergies: ie(760.0),
+    ionizationEnergies: ie(755.8),
     electronAffinity: 14.5,
     oxidationStates: states([7], [4]),
     standardState: 'solid',
@@ -2085,7 +2119,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 2.2,
     atomicRadius: 135,
     covalentRadius: 144,
-    ionizationEnergies: ie(840.0),
+    ionizationEnergies: ie(814.2),
     electronAffinity: 106.1,
     oxidationStates: states([4]),
     standardState: 'solid',
@@ -2113,7 +2147,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 2.2,
     atomicRadius: 136,
     covalentRadius: 141,
-    ionizationEnergies: ie(880.0),
+    ionizationEnergies: ie(865.2),
     electronAffinity: 151.0,
     oxidationStates: states([3, 4]),
     standardState: 'solid',
@@ -2141,7 +2175,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     electronegativityPauling: 2.28,
     atomicRadius: 139,
     covalentRadius: 136,
-    ionizationEnergies: ie(870.0),
+    ionizationEnergies: ie(864.4),
     electronAffinity: 205.3,
     oxidationStates: states([2, 4]),
     standardState: 'solid',
@@ -2428,7 +2462,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     valenceConfig: '6d1 7s2',
     electronegativityPauling: 1.1,
     covalentRadius: 215,
-    ionizationEnergies: ie(499.0),
+    ionizationEnergies: ie(519.1),
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 1500,
@@ -2453,7 +2487,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     valenceConfig: '6d2 7s2',
     electronegativityPauling: 1.3,
     covalentRadius: 206,
-    ionizationEnergies: ie(587.0),
+    ionizationEnergies: ie(608.5),
     oxidationStates: states([4]),
     standardState: 'solid',
     meltingPoint: 2023,
@@ -2488,6 +2522,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#00A1FF',
     jmolColor: '#00A1FF',
     appearance: 'silvery-gray radioactive metal',
+    estimated: ['ionizationEnergies'],
   },
   {
     atomicNumber: 92,
@@ -2551,7 +2586,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     valenceConfig: '5f6 7s2',
     electronegativityPauling: 1.28,
     covalentRadius: 187,
-    ionizationEnergies: ie(584.7),
+    ionizationEnergies: ie(581.4),
     oxidationStates: states([4, 3]),
     standardState: 'solid',
     meltingPoint: 912.5,
@@ -2574,7 +2609,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Rn',
     valenceConfig: '5f7 7s2',
     covalentRadius: 180,
-    ionizationEnergies: ie(578.0),
+    ionizationEnergies: ie(576.4),
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 1449,
@@ -2597,7 +2632,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Rn',
     valenceConfig: '5f7 6d1 7s2',
     covalentRadius: 169,
-    ionizationEnergies: ie(581.0),
+    ionizationEnergies: ie(578.2),
     oxidationStates: states([3]),
     standardState: 'solid',
     meltingPoint: 1613,
@@ -2619,7 +2654,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'actinide',
     nobleGasCore: 'Rn',
     valenceConfig: '5f9 7s2',
-    ionizationEnergies: ie(601.0),
+    ionizationEnergies: ie(598.0),
     oxidationStates: states([3], [4]),
     standardState: 'solid',
     discoveredYear: 1949,
@@ -2638,7 +2673,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'actinide',
     nobleGasCore: 'Rn',
     valenceConfig: '5f10 7s2',
-    ionizationEnergies: ie(608.0),
+    ionizationEnergies: ie(606.1),
     oxidationStates: states([3]),
     standardState: 'solid',
     discoveredYear: 1950,
@@ -2657,7 +2692,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'actinide',
     nobleGasCore: 'Rn',
     valenceConfig: '5f11 7s2',
-    ionizationEnergies: ie(619.0),
+    ionizationEnergies: ie(614.5),
     oxidationStates: states([3]),
     standardState: 'solid',
     discoveredYear: 1952,
@@ -2716,7 +2751,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'actinide',
     nobleGasCore: 'Rn',
     valenceConfig: '5f14 7s2',
-    ionizationEnergies: ie(642.0),
+    ionizationEnergies: ie(639.3),
     oxidationStates: states([2], [3]),
     standardState: 'solid',
     discoveredYear: 1966,
@@ -2762,7 +2797,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'transition-metal',
     nobleGasCore: 'Rn',
     valenceConfig: '5f14 6d2 7s2',
-    ionizationEnergies: ie(),
+    ionizationEnergies: ie(580.8),
     oxidationStates: states([4]),
     standardState: 'solid',
     discoveredYear: 1964,
@@ -2770,7 +2805,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#CC0059',
     jmolColor: '#CC0059',
     appearance: 'unknown (predicted to resemble hafnium)',
-    estimated: ['electronConfiguration', 'shells', 'oxidationStates'],
+    estimated: ['electronConfiguration', 'shells', 'oxidationStates', 'ionizationEnergies'],
   },
   {
     atomicNumber: 105,
@@ -2783,7 +2818,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'transition-metal',
     nobleGasCore: 'Rn',
     valenceConfig: '5f14 6d3 7s2',
-    ionizationEnergies: ie(),
+    ionizationEnergies: ie(656.1),
     oxidationStates: states([5]),
     standardState: 'solid',
     discoveredYear: 1970,
@@ -2791,7 +2826,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#D1004F',
     jmolColor: '#D1004F',
     appearance: 'unknown (predicted to resemble tantalum)',
-    estimated: ['electronConfiguration', 'shells', 'oxidationStates'],
+    estimated: ['electronConfiguration', 'shells', 'oxidationStates', 'ionizationEnergies'],
   },
   {
     atomicNumber: 106,
@@ -2804,7 +2839,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'transition-metal',
     nobleGasCore: 'Rn',
     valenceConfig: '5f14 6d4 7s2',
-    ionizationEnergies: ie(),
+    ionizationEnergies: ie(752.6),
     oxidationStates: states([6]),
     standardState: 'solid',
     discoveredYear: 1974,
@@ -2812,7 +2847,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#D90045',
     jmolColor: '#D90045',
     appearance: 'unknown (predicted to resemble tungsten)',
-    estimated: ['electronConfiguration', 'shells', 'oxidationStates'],
+    estimated: ['electronConfiguration', 'shells', 'oxidationStates', 'ionizationEnergies'],
   },
   {
     atomicNumber: 107,
@@ -2825,7 +2860,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'unknown',
     nobleGasCore: 'Rn',
     valenceConfig: '5f14 6d5 7s2',
-    ionizationEnergies: ie(),
+    ionizationEnergies: ie(742.9),
     oxidationStates: states([7]),
     standardState: 'solid',
     discoveredYear: 1981,
@@ -2833,7 +2868,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#E00038',
     jmolColor: '#E00038',
     appearance: 'unknown (predicted to resemble rhenium)',
-    estimated: ['electronConfiguration', 'shells', 'oxidationStates'],
+    estimated: ['electronConfiguration', 'shells', 'oxidationStates', 'ionizationEnergies'],
   },
   {
     atomicNumber: 108,
@@ -2846,7 +2881,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'unknown',
     nobleGasCore: 'Rn',
     valenceConfig: '5f14 6d6 7s2',
-    ionizationEnergies: ie(),
+    ionizationEnergies: ie(733.3),
     oxidationStates: states([8]),
     standardState: 'solid',
     discoveredYear: 1984,
@@ -2854,7 +2889,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     cpkColor: '#E6002E',
     jmolColor: '#E6002E',
     appearance: 'unknown (predicted to resemble osmium)',
-    estimated: ['electronConfiguration', 'shells', 'oxidationStates'],
+    estimated: ['electronConfiguration', 'shells', 'oxidationStates', 'ionizationEnergies'],
   },
   {
     atomicNumber: 109,

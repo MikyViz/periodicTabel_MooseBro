@@ -7,16 +7,33 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MikyViz/periodicTabel_MooseBro.git"
+  },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./isotopes": {
-      "types": "./dist/isotopes.d.ts",
-      "import": "./dist/isotopes.js",
-      "require": "./dist/isotopes.cjs"
+      "import": {
+        "types": "./dist/isotopes.d.ts",
+        "default": "./dist/isotopes.js"
+      },
+      "require": {
+        "types": "./dist/isotopes.d.cts",
+        "default": "./dist/isotopes.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
@@ -38,7 +55,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "check:todos": "tsx scripts/check-todos.ts",
-    "prepublishOnly": "npm run build && npm run check:todos"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:todos"
   },
   "keywords": [
     "periodic-table",

@@ -281,6 +281,28 @@ describe('element data integrity', () => {
     expect(byClass.get('Fe')?.estimated).toBeUndefined();
   });
 
+  it('boilingPoint is strictly greater than meltingPoint when both are known', () => {
+    for (const el of elements) {
+      if (el.meltingPoint !== null && el.boilingPoint !== null) {
+        expect(
+          el.boilingPoint,
+          `${el.symbol}: boilingPoint (${String(el.boilingPoint)}) should be > meltingPoint (${String(el.meltingPoint)})`,
+        ).toBeGreaterThan(el.meltingPoint);
+      }
+    }
+  });
+
+  it('atomicRadius and covalentRadius are never equal when both are known', () => {
+    for (const el of elements) {
+      if (el.atomicRadius !== null && el.covalentRadius !== null) {
+        expect(
+          el.atomicRadius,
+          `${el.symbol}: atomicRadius and covalentRadius should not be equal (${String(el.atomicRadius)})`,
+        ).not.toBe(el.covalentRadius);
+      }
+    }
+  });
+
   it('known reference elements have the expected key properties', () => {
     const byClass = new Map<string, Element>(elements.map((el) => [el.symbol, el]));
     expect(byClass.get('H')?.atomicMass.value).toBeCloseTo(1.008, 3);

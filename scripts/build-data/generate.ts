@@ -13,6 +13,7 @@ import { RAW_ELEMENTS } from './raw-elements.js';
 import {
   ATOMIC_MASS_SOURCE,
   DENSITY_CONDITIONS_SOURCE,
+  FIRST_IONIZATION_ENERGY_SOURCE,
   GROUND_STATE_CONFIG_SOURCE,
   RADIUS_SCALE_SOURCE,
   REFERENCE_COMPILATION_SOURCE,
@@ -91,6 +92,12 @@ function build(): void {
 import type { DataSource, Element } from '../types.js';
 
 export const ATOMIC_MASS_SOURCE: DataSource = ${JSON.stringify(ATOMIC_MASS_SOURCE, null, 2)};
+
+export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = ${JSON.stringify(
+    FIRST_IONIZATION_ENERGY_SOURCE,
+    null,
+    2,
+  )};
 
 export const GROUND_STATE_CONFIG_SOURCE: DataSource = ${JSON.stringify(
     GROUND_STATE_CONFIG_SOURCE,

@@ -5,7 +5,7 @@
  * scripts/build-data/raw-elements.ts. Edit the raw data and regenerate
  * instead of editing this file directly.
  *
- * Generated at: 2026-12-01T11:04:11.179Z
+ * Generated at: 2026-12-01T12:35:29.063Z
  */
 import type { DataSource, Element } from '../types.js';
 
@@ -15,6 +15,14 @@ export const ATOMIC_MASS_SOURCE: DataSource = {
   "license": "Public domain / IUPAC factual data",
   "retrievedAt": "2026-11-17",
   "notes": "See `AtomicMassKind` in src/types.ts for the 'standard' / 'conventional' / 'longest-lived-isotope' distinction. 'conventional' applies to exactly 14 elements (H, Li, B, C, N, O, Mg, Si, S, Cl, Ar, Br, Tl, Pb) with IUPAC interval atomic weights (see each element's `atomicMass.interval`); 'longest-lived-isotope' applies to elements with no IUPAC standard atomic weight at all, where the mass number of the longest-lived known isotope is used by convention. All values fetched directly from the live CIAAW table on 2026-11-17, not from memory. IMPORTANT: Gd (157.249(2)), Lu (174.966 69(5)), and Zr (91.222(3)) reflect the 2024 CIAAW revision and differ from older (pre-2024) reference tables you may be used to — please independently verify these three against the live CIAAW page before relying on them."
+};
+
+export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = {
+  "name": "NIST SRD 111 — Ground Levels and Ionization Energies for the Neutral Atoms (2013 survey)",
+  "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
+  "license": "Public domain (US government work)",
+  "retrievedAt": "2026-11-17",
+  "notes": "Values converted from eV to kJ/mol using 1 eV = 96.48533212 kJ/mol. NIST flags some values as interpolated/estimated (\"(...)\") or theoretical (\"[...]\"); for those elements (Z=1, 59, 91, 100, 101, 104-108: H, Pr, Pa, Fm, Md, Rf, Db, Sg, Bh, Hs) 'ionizationEnergies' is listed in that element's `estimated` array. Covers Z=1-108 only; NIST SRD 111 does not publish values beyond Z=108."
 };
 
 export const GROUND_STATE_CONFIG_SOURCE: DataSource = {
@@ -29,7 +37,7 @@ export const RADIUS_SCALE_SOURCE: DataSource = {
   "name": "atomicRadius: Slater empirical atomic radii (J.C. Slater, J. Chem. Phys. 41, 3199, 1964); covalentRadius: single-bond covalent radii (Cordero et al., Dalton Trans., 2832-2838, 2008); vdwRadius: Bondi-type van der Waals radii (A. Bondi, J. Phys. Chem. 68, 441, 1964), extended per Mantina et al. (J. Phys. Chem. A 113, 5806, 2009) and Alvarez (Dalton Trans. 42, 8617, 2013)",
   "license": "Values reproduced from these peer-reviewed compilations are factual/physical-constant data",
   "retrievedAt": "2026-11-17",
-  "notes": "All three are in picometres (pm). `null` means no reliable value exists under that specific scale for that element (common for transition metals/lanthanides/actinides in the vdwRadius case, and for most elements beyond Cf in all three cases)."
+  "notes": "All three are in picometres (pm). `null` means no reliable value exists under that specific scale for that element (common for transition metals/lanthanides/actinides in the vdwRadius case, and for most elements beyond Cf in all three cases). TODO(maintainer): vdwRadius currently mixes scales across elements (Bondi 1964 extended ad hoc by Mantina et al. 2009 and Alvarez 2013, picked element-by-element rather than from one table) and is null for 78 of 118 elements (computed from raw-elements.ts; 59 of those are cases where scripts/compare-pubchem.ts finds PubChem *does* publish a value, i.e. a real data gap, not just a both-sources-unknown case). Pick ONE published table with a year (e.g. \"Alvarez 2013\" or \"Mantina et al. 2009\" alone) and re-derive every value from it before relying on vdwRadius for cross-element comparison."
 };
 
 export const DENSITY_CONDITIONS_SOURCE: DataSource = {
@@ -43,7 +51,7 @@ export const REFERENCE_COMPILATION_SOURCE: DataSource = {
   "name": "Standard reference compilation (CRC Handbook of Chemistry and Physics; NIST WebBook)",
   "license": "Factual/physical-constant data; not copied from any CC BY-SA text",
   "retrievedAt": "2026-11-17",
-  "notes": "TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ionization energies beyond the first, electron affinity, melting/boiling point, density, and oxidation states against primary literature before relying on them for publication-grade accuracy. A confidence pass (see chat history) already nulled out the lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers."
+  "notes": "TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ionization energies beyond the first, electron affinity, melting/boiling point, density, and oxidation states against primary literature before relying on them for publication-grade accuracy. A confidence pass (see chat history) already nulled out the lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers. meltingPoint/boilingPoint are both reported at 1 atm; `null` means the substance does not melt/boil at 1 atm at all (e.g. helium has no melting point at 1 atm down to 0 K) or sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm — see the per-element comment in raw-elements.ts for the specific reason and the removed old value, where applicable."
 };
 
 export const ELEMENTS: readonly Element[] = [
@@ -101,7 +109,10 @@ export const ELEMENTS: readonly Element[] = [
     "cpkColor": "#FFFFFF",
     "jmolColor": "#FFFFFF",
     "appearance": "colorless gas",
-    "summary": "The lightest and most abundant element in the universe; occurs mainly as H2 gas."
+    "summary": "The lightest and most abundant element in the universe; occurs mainly as H2 gas.",
+    "estimated": [
+      "ionizationEnergies"
+    ]
   },
   {
     "atomicNumber": 2,
@@ -758,7 +769,7 @@ export const ELEMENTS: readonly Element[] = [
       4
     ],
     "electronegativityPauling": 1.9,
-    "atomicRadius": 111,
+    "atomicRadius": null,
     "covalentRadius": 111,
     "vdwRadius": 210,
     "ionizationEnergies": [
@@ -813,7 +824,7 @@ export const ELEMENTS: readonly Element[] = [
       5
     ],
     "electronegativityPauling": 2.19,
-    "atomicRadius": 107,
+    "atomicRadius": null,
     "covalentRadius": 107,
     "vdwRadius": 180,
     "ionizationEnergies": [
@@ -874,7 +885,7 @@ export const ELEMENTS: readonly Element[] = [
       6
     ],
     "electronegativityPauling": 2.58,
-    "atomicRadius": 105,
+    "atomicRadius": null,
     "covalentRadius": 105,
     "vdwRadius": 180,
     "ionizationEnergies": [
@@ -933,7 +944,7 @@ export const ELEMENTS: readonly Element[] = [
       7
     ],
     "electronegativityPauling": 3.16,
-    "atomicRadius": 102,
+    "atomicRadius": null,
     "covalentRadius": 102,
     "vdwRadius": 175,
     "ionizationEnergies": [
@@ -1556,7 +1567,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.91,
-    "atomicRadius": 124,
+    "atomicRadius": null,
     "covalentRadius": 124,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1717,7 +1728,7 @@ export const ELEMENTS: readonly Element[] = [
       3
     ],
     "electronegativityPauling": 1.81,
-    "atomicRadius": 122,
+    "atomicRadius": null,
     "covalentRadius": 122,
     "vdwRadius": 187,
     "ionizationEnergies": [
@@ -1823,7 +1834,7 @@ export const ELEMENTS: readonly Element[] = [
       5
     ],
     "electronegativityPauling": 2.18,
-    "atomicRadius": 119,
+    "atomicRadius": null,
     "covalentRadius": 119,
     "vdwRadius": 185,
     "ionizationEnergies": [
@@ -1848,8 +1859,8 @@ export const ELEMENTS: readonly Element[] = [
       }
     ],
     "standardState": "solid",
-    "meltingPoint": 1090,
-    "boilingPoint": 887,
+    "meltingPoint": null,
+    "boilingPoint": null,
     "density": 5.776,
     "discoveredYear": 1250,
     "discoveredBy": "Albertus Magnus",
@@ -1882,7 +1893,7 @@ export const ELEMENTS: readonly Element[] = [
       6
     ],
     "electronegativityPauling": 2.55,
-    "atomicRadius": 120,
+    "atomicRadius": null,
     "covalentRadius": 120,
     "vdwRadius": 190,
     "ionizationEnergies": [
@@ -1944,7 +1955,7 @@ export const ELEMENTS: readonly Element[] = [
       7
     ],
     "electronegativityPauling": 2.96,
-    "atomicRadius": 120,
+    "atomicRadius": null,
     "covalentRadius": 120,
     "vdwRadius": 185,
     "ionizationEnergies": [
@@ -2381,7 +2392,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 702
+        "value": 686.9
       }
     ],
     "electronAffinity": null,
@@ -2810,7 +2821,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 834
+        "value": 830.6
       }
     ],
     "electronAffinity": 103.2,
@@ -3266,7 +3277,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 527
+        "value": 527.8
       }
     ],
     "electronAffinity": null,
@@ -3284,7 +3295,10 @@ export const ELEMENTS: readonly Element[] = [
     "discoveredBy": "Carl Auer von Welsbach",
     "cpkColor": "#D9FFC7",
     "jmolColor": "#D9FFC7",
-    "appearance": "silvery, slightly yellow-tinged metal"
+    "appearance": "silvery, slightly yellow-tinged metal",
+    "estimated": [
+      "ionizationEnergies"
+    ]
   },
   {
     "atomicNumber": 60,
@@ -4012,7 +4026,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 761
+        "value": 728.4
       }
     ],
     "electronAffinity": 31,
@@ -4066,7 +4080,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 770
+        "value": 758.8
       }
     ],
     "electronAffinity": 78.6,
@@ -4120,7 +4134,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 760
+        "value": 755.8
       }
     ],
     "electronAffinity": 14.5,
@@ -4177,7 +4191,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 840
+        "value": 814.2
       }
     ],
     "electronAffinity": 106.1,
@@ -4231,7 +4245,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 880
+        "value": 865.2
       }
     ],
     "electronAffinity": 151,
@@ -4289,7 +4303,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 870
+        "value": 864.4
       }
     ],
     "electronAffinity": 205.3,
@@ -4904,7 +4918,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 499
+        "value": 519.1
       }
     ],
     "electronAffinity": null,
@@ -4962,7 +4976,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 587
+        "value": 608.5
       }
     ],
     "electronAffinity": null,
@@ -5037,7 +5051,10 @@ export const ELEMENTS: readonly Element[] = [
     "discoveredBy": "Kazimierz Fajans and Oswald Helmuth Göhring",
     "cpkColor": "#00A1FF",
     "jmolColor": "#00A1FF",
-    "appearance": "silvery-gray radioactive metal"
+    "appearance": "silvery-gray radioactive metal",
+    "estimated": [
+      "ionizationEnergies"
+    ]
   },
   {
     "atomicNumber": 92,
@@ -5193,7 +5210,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 584.7
+        "value": 581.4
       }
     ],
     "electronAffinity": null,
@@ -5249,7 +5266,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 578
+        "value": 576.4
       }
     ],
     "electronAffinity": null,
@@ -5301,7 +5318,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 581
+        "value": 578.2
       }
     ],
     "electronAffinity": null,
@@ -5353,7 +5370,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 601
+        "value": 598
       }
     ],
     "electronAffinity": null,
@@ -5409,7 +5426,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 608
+        "value": 606.1
       }
     ],
     "electronAffinity": null,
@@ -5461,7 +5478,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 619
+        "value": 614.5
       }
     ],
     "electronAffinity": null,
@@ -5627,7 +5644,7 @@ export const ELEMENTS: readonly Element[] = [
     "ionizationEnergies": [
       {
         "order": 1,
-        "value": 642
+        "value": 639.3
       }
     ],
     "electronAffinity": null,
@@ -5733,7 +5750,12 @@ export const ELEMENTS: readonly Element[] = [
     "atomicRadius": null,
     "covalentRadius": null,
     "vdwRadius": null,
-    "ionizationEnergies": [],
+    "ionizationEnergies": [
+      {
+        "order": 1,
+        "value": 580.8
+      }
+    ],
     "electronAffinity": null,
     "oxidationStates": [
       {
@@ -5753,7 +5775,8 @@ export const ELEMENTS: readonly Element[] = [
     "estimated": [
       "electronConfiguration",
       "shells",
-      "oxidationStates"
+      "oxidationStates",
+      "ionizationEnergies"
     ]
   },
   {
@@ -5786,7 +5809,12 @@ export const ELEMENTS: readonly Element[] = [
     "atomicRadius": null,
     "covalentRadius": null,
     "vdwRadius": null,
-    "ionizationEnergies": [],
+    "ionizationEnergies": [
+      {
+        "order": 1,
+        "value": 656.1
+      }
+    ],
     "electronAffinity": null,
     "oxidationStates": [
       {
@@ -5806,7 +5834,8 @@ export const ELEMENTS: readonly Element[] = [
     "estimated": [
       "electronConfiguration",
       "shells",
-      "oxidationStates"
+      "oxidationStates",
+      "ionizationEnergies"
     ]
   },
   {
@@ -5839,7 +5868,12 @@ export const ELEMENTS: readonly Element[] = [
     "atomicRadius": null,
     "covalentRadius": null,
     "vdwRadius": null,
-    "ionizationEnergies": [],
+    "ionizationEnergies": [
+      {
+        "order": 1,
+        "value": 752.6
+      }
+    ],
     "electronAffinity": null,
     "oxidationStates": [
       {
@@ -5859,7 +5893,8 @@ export const ELEMENTS: readonly Element[] = [
     "estimated": [
       "electronConfiguration",
       "shells",
-      "oxidationStates"
+      "oxidationStates",
+      "ionizationEnergies"
     ]
   },
   {
@@ -5892,7 +5927,12 @@ export const ELEMENTS: readonly Element[] = [
     "atomicRadius": null,
     "covalentRadius": null,
     "vdwRadius": null,
-    "ionizationEnergies": [],
+    "ionizationEnergies": [
+      {
+        "order": 1,
+        "value": 742.9
+      }
+    ],
     "electronAffinity": null,
     "oxidationStates": [
       {
@@ -5912,7 +5952,8 @@ export const ELEMENTS: readonly Element[] = [
     "estimated": [
       "electronConfiguration",
       "shells",
-      "oxidationStates"
+      "oxidationStates",
+      "ionizationEnergies"
     ]
   },
   {
@@ -5945,7 +5986,12 @@ export const ELEMENTS: readonly Element[] = [
     "atomicRadius": null,
     "covalentRadius": null,
     "vdwRadius": null,
-    "ionizationEnergies": [],
+    "ionizationEnergies": [
+      {
+        "order": 1,
+        "value": 733.3
+      }
+    ],
     "electronAffinity": null,
     "oxidationStates": [
       {
@@ -5965,7 +6011,8 @@ export const ELEMENTS: readonly Element[] = [
     "estimated": [
       "electronConfiguration",
       "shells",
-      "oxidationStates"
+      "oxidationStates",
+      "ionizationEnergies"
     ]
   },
   {

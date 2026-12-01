@@ -11,6 +11,7 @@ export default defineConfig(
     'node_modules/**',
     'src/data/elements.ts',
     'src/isotopes/data.ts',
+    'data/raw/**',
   ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
